@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Small Stories - sample blog design</title><style>html, body { margin: 0; min-height: 100%; }
+body { background: #fffdf9; }
+.bl-page { --ink: #2a2118; --mut: #6f6354; --acc: #b4532a; --line: #eadfce; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fffdf9; min-height: 100vh; padding: 0 20px 24px; max-width: 760px; margin: 0 auto; line-height: 1.7; font-size: 18px; }
+.bl-page * { box-sizing: border-box; }
+.bl-page a { color: inherit; }
+.bl-head { padding: 36px 0 12px; text-align: center; border-bottom: 1px solid var(--line); }
+.bl-title { font-size: 34px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+.bl-tag { margin: 4px 0 18px; color: var(--mut); font-style: italic; }
+.bl-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-family: system-ui, sans-serif; font-size: 14px; }
+.bl-nav a { padding: 10px 0; text-decoration: none; color: var(--mut); }
+.bl-nav a[aria-current="page"] { color: var(--acc); box-shadow: inset 0 -2px 0 var(--acc); }
+.bl-label { margin: 32px 0 12px; font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.bl-meta { margin: 0 0 6px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--mut); }
+.bl-cat { color: var(--acc); font-weight: 600; margin-right: 6px; }
+.bl-card { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.bl-card h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.25; }
+.bl-card h2 a { text-decoration: none; }
+.bl-card h2 a:hover { color: var(--acc); }
+.bl-card p { margin: 0 0 8px; }
+.bl-big { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff7ea; }
+.bl-big h2 { font-size: 30px; }
+.bl-more { font-family: system-ui, sans-serif; font-size: 14px; color: var(--acc) !important; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 0; }
+.bl-sub { margin: 36px 0 8px; padding: 22px; background: #f6efe3; border-radius: 14px; }
+.bl-sub h3 { margin: 0 0 10px; font-size: 20px; }
+.bl-sub p { margin: 0; }
+.bl-subrow { display: grid; gap: 10px; }
+.bl-sub input { min-height: 48px; padding: 0 14px; border: 1px solid #d9c9b0; border-radius: 10px; font: 16px system-ui, sans-serif; width: 100%; }
+.bl-sub button, .bl-chips button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--acc); color: #fff; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+.bl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.bl-chips button { min-height: 40px; background: #f6efe3; color: var(--ink); }
+.bl-chips button.on { background: var(--acc); color: #fff; }
+.bl-post { padding-top: 28px; }
+.bl-post h1 { margin: 0 0 8px; font-size: 38px; line-height: 1.15; letter-spacing: -.01em; }
+.bl-dek { font-size: 21px; color: var(--mut); font-style: italic; margin: 0 0 24px; }
+.bl-post blockquote { margin: 28px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--acc); font-size: 22px; font-style: italic; }
+.bl-end { margin-top: 32px; font-family: system-ui, sans-serif; font-size: 14px; }
+.bl-foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font: 12px system-ui, sans-serif; color: var(--mut); }
+@media (min-width: 768px) { .bl-page { padding: 0 32px 32px; } .bl-title { font-size: 44px; } .bl-post h1 { font-size: 48px; } .bl-subrow { grid-template-columns: 1fr auto; } }
+
+[hidden]{display:none!important}</style></head><body><div class="bl-page"><div id="app"></div><footer class="bl-foot">Sample theme (static design preview, not WordPress yet). Colours, fonts and layout adjust to your brand.</footer></div>
+<script>
+var posts=[{slug:"the-last-bus-home",title:"The last bus home",cat:"Journeys",date:"Dec 1, 2026",read:"4 min",ex:"It was 11 pm, the rain had just started, and the driver waited for me anyway."},
+{slug:"grandmas-tea-glasses",title:"Grandma's tea glasses",cat:"Memories",date:"Nov 24, 2026",read:"3 min",ex:"Six mismatched glasses, one chipped, and every one of them had a story."},
+{slug:"a-letter-to-my-younger-self",title:"A letter to my younger self",cat:"Letters",date:"Nov 15, 2026",read:"2 min",ex:"You will worry about the wrong things. Here is what actually matters."},
+{slug:"the-quiet-bakery",title:"The quiet bakery on my street",cat:"Small things",date:"Nov 3, 2026",read:"3 min",ex:"Nobody talks before 7 am, and somehow that is why I love it."}];
+var cats=["Memories","Journeys","Small things","Letters"];
+var slug=function(c){return c.toLowerCase().replace(" ","-")};
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function nav(route){var l=[["/","Home"],["/about","About"]].concat(cats.map(function(c){return["/category/"+slug(c),c]}));
+return '<header class="bl-head"><a class="bl-title" href="#/">The Small Stories</a><p class="bl-tag">True stories, told slowly.</p><nav class="bl-nav" aria-label="Main">'+l.map(function(x){return '<a href="#'+x[0]+'"'+(route===x[0]?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join("")+'</nav></header>'}
+function card(p,big){return '<article class="bl-card'+(big?' bl-big':'')+'"><p class="bl-meta"><span class="bl-cat">'+p.cat+'</span> '+p.date+' \u00b7 '+p.read+' read</p><h2><a href="#/post/'+p.slug+'">'+esc(p.title)+'</a></h2><p>'+p.ex+'</p><a class="bl-more" href="#/post/'+p.slug+'">Read the story</a></article>'}
+var story='<p>I was running, which is not something I do. My bag bounced against my hip and my shoes were already wet. Ahead, the last bus of the night sat at the stop with its doors open and its lights on, like a small lit room in the dark.</p><p>The driver was an older man with a grey cap. He had every reason to leave. The timetable said 11:00, and it was 11:02. He looked at me in the mirror, raised one eyebrow, and said nothing.</p><blockquote>Some kindness is just a person deciding not to be in a hurry.</blockquote><p>I sat near the back. The bus smelled of wet coats and oranges. A girl was asleep against the window with her headphones still on. Two men argued softly about football, the way people do when they have already agreed on everything important.</p><p>At my stop I said thank you. He nodded without turning around. The doors closed, the lights moved off down the street, and I stood for a moment in the rain, no longer minding it.</p><p>I never learned his name. But I think about that two minutes more than I think about most of my year.</p>';
+var cat="";
+function render(){var r=location.hash.replace(/^#/,"")||"/";var h=nav(r),m;
+if(r==="/"){h+='<main><p class="bl-label">Latest story</p>'+card(posts[0],true)+'<p class="bl-label">More stories</p><div class="bl-list">'+posts.slice(1).map(function(p){return card(p)}).join("")+'</div><section class="bl-sub"><h3>Get new stories by email</h3><div class="bl-subrow" id="subrow"><input aria-label="Email" id="mail" placeholder="you@example.com" inputmode="email"><button type="button" id="sub">Subscribe</button></div></section></main>'}
+else if(m=r.match(/^\/post\/(.+)$/)){var i=posts.findIndex(function(p){return p.slug===m[1]});if(i<0)i=0;var p=posts[i];h+='<main class="bl-post"><p class="bl-meta"><span class="bl-cat">'+p.cat+'</span> '+p.date+' \u00b7 '+p.read+' read</p><h1>'+esc(p.title)+'</h1><p class="bl-dek">'+p.ex+'</p>'+(i===0?story:'<p>Full story goes here. Every post uses this same clean reading layout.</p>')+'<div class="bl-end"><a href="#/">Back to all stories</a></div></main>'}
+else if(r==="/about"){h+='<main class="bl-post"><h1>About</h1><p>The Small Stories is a personal blog about ordinary days and the moments that quietly stay with us. New stories appear every week or two.</p><p>Write to me anytime. I read every message.</p></main>'}
+else{h+='<main><p class="bl-label">Browse by category</p><div class="bl-chips">'+["All"].concat(cats).map(function(x){return '<button type="button" data-c="'+(x==="All"?"":x)+'" class="'+((cat||"All")===x?'on':'')+'">'+x+'</button>'}).join("")+'</div><div class="bl-list">'+posts.filter(function(p){return !cat||p.cat===cat}).map(function(p){return card(p)}).join("")+'</div></main>'}
+document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
+var s=document.getElementById("sub");if(s)s.onclick=function(){if(document.getElementById("mail").value.indexOf("@")>0)document.getElementById("subrow").outerHTML='<p>Thanks, you are on the list. (Sample: nothing is stored.)</p>'};
+document.querySelectorAll(".bl-chips button").forEach(function(b){b.onclick=function(){cat=b.getAttribute("data-c");render()}})}
+window.onhashchange=function(){cat="";render()};render();
+</script></body></html>

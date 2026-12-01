@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northside Family Clinic - sample appointment enquiry page</title><style>html, body { margin: 0; min-height: 100%; }
+body { background: #fff; }
+.cl-page { --c: #0f766e; --c2: #115e59; --bg: #f3faf9; --ink: #14302d; --mut: #4b6a66; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; scroll-behavior: smooth; }
+.cl-page * { box-sizing: border-box; }
+.cl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #dcebe9; background: #fff; }
+.cl-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--c2); text-decoration: none; font-size: 15px; }
+.cl-logo { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--c); color: #fff; font-size: 20px; line-height: 1; flex: none; }
+.cl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--c); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.cl-btn:hover { background: var(--c2); }
+.cl-btn:focus-visible, .cl-page input:focus-visible, .cl-page select:focus-visible, .cl-page textarea:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }
+.cl-btn-sm { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
+.cl-btn-ghost { background: #fff; color: var(--c2); border: 1px solid var(--c); }
+.cl-hero { padding: 40px 20px 36px; background: var(--bg); }
+.cl-eyebrow { margin: 0 0 8px; font-size: 13px; color: var(--mut); text-transform: uppercase; letter-spacing: .06em; }
+.cl-hero h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.15; max-width: 16ch; }
+.cl-lead { margin: 0 0 22px; font-size: 17px; color: var(--mut); max-width: 46ch; }
+.cl-trust { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--mut); }
+.cl-trust li::before { content: "\2713"; color: var(--c); font-weight: 700; margin-right: 8px; }
+.cl-sec { padding: 36px 20px; }
+.cl-alt { background: var(--bg); }
+.cl-sec h2 { margin: 0 0 18px; font-size: 24px; }
+.cl-grid { display: grid; gap: 12px; }
+.cl-card { padding: 18px; border: 1px solid #dcebe9; border-radius: 14px; background: #fff; }
+.cl-card h3, .cl-steps h3 { margin: 0 0 4px; font-size: 17px; }
+.cl-card p, .cl-steps p { margin: 0; color: var(--mut); }
+.cl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.cl-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.cl-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; }
+.cl-form { display: grid; gap: 14px; max-width: 640px; }
+.cl-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.cl-row { display: grid; gap: 14px; }
+.cl-page input, .cl-page select, .cl-page textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #b7cfcb; border-radius: 10px; font: inherit; font-weight: 400; background: #fff; color: var(--ink); }
+.cl-page textarea { resize: vertical; }
+.cl-note { margin: 0; font-size: 13px; color: var(--mut); }
+.cl-err { margin: 0; color: #b42318; font-size: 14px; }
+.cl-ok { max-width: 640px; padding: 22px; border-radius: 14px; background: var(--bg); border: 1px solid #b7dcd7; display: grid; gap: 10px; justify-items: start; }
+.cl-ok h3, .cl-ok p { margin: 0; }
+.cl-foot { padding: 28px 20px; background: #0b2f2c; color: #d6ebe8; display: grid; gap: 16px; font-size: 14px; }
+.cl-foot p { margin: 0; color: #92b9b4; font-size: 12px; }
+@media (min-width: 768px) {
+  .cl-top { padding: 14px 48px; }
+  .cl-hero { padding: 72px 48px; }
+  .cl-hero h1 { font-size: 48px; }
+  .cl-trust { grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; }
+  .cl-sec { padding: 56px 48px; }
+  .cl-grid { grid-template-columns: repeat(2, 1fr); }
+  .cl-steps { grid-template-columns: repeat(3, 1fr); }
+  .cl-row { grid-template-columns: 1fr 1fr; }
+  .cl-foot { padding: 32px 48px; grid-template-columns: 1fr 1fr; }
+  .cl-foot p { grid-column: 1 / -1; }
+}
+[hidden]{display:none!important}</style></head><body>
+<div class="cl-page">
+<header class="cl-top"><a class="cl-brand" href="#top"><span class="cl-logo">+</span> Northside Family Clinic</a><a class="cl-btn cl-btn-sm" href="#enquiry">Book an enquiry</a></header>
+<section class="cl-hero" id="top"><p class="cl-eyebrow">Sample clinic name, replace with yours</p><h1>Caring for your family, close to home.</h1><p class="cl-lead">Ask about an appointment online. A member of our team will call you to confirm the time.</p><a class="cl-btn" href="#enquiry">Send an appointment enquiry</a>
+<ul class="cl-trust"><li>Mon to Sat, 9:00 to 18:00</li><li>Reply within 1 working day</li><li>Your details stay private</li></ul></section>
+<section class="cl-sec" id="services"><h2>What we help with</h2><div class="cl-grid" id="services-grid"></div></section>
+<section class="cl-sec cl-alt" id="how"><h2>How it works</h2><ol class="cl-steps" id="steps"></ol></section>
+<section class="cl-sec" id="enquiry"><h2>Appointment enquiry</h2>
+<div class="cl-ok" id="ok" role="status" hidden><h3 id="ok-h"></h3><p id="ok-p"></p><p class="cl-note">Mock-up: in the real site this goes straight to the clinic's email.</p><button type="button" class="cl-btn cl-btn-ghost" id="again">Send another</button></div>
+<div class="cl-form" id="form">
+<label>Full name<input id="f-name" autocomplete="name" placeholder="Your name"></label>
+<div class="cl-row"><label>Phone<input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="Phone number"></label><label>Email<input id="f-email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label></div>
+<div class="cl-row"><label>Service<select id="f-service"></select></label><label>Preferred time<select id="f-when"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
+<label>Anything we should know? (optional)<textarea id="f-msg" rows="4" placeholder="Short note about your visit"></textarea></label>
+<p class="cl-err" id="err" role="alert" hidden></p>
+<button type="button" class="cl-btn" id="send">Send enquiry</button>
+<p class="cl-note">We only use your details to reply to this enquiry. This form is not for emergencies.</p></div></section>
+<footer class="cl-foot"><div><b>Northside Family Clinic</b><br>12 Example Street, Your City<br>Phone: 000 000 0000</div><div>Mon to Sat, 9:00 to 18:00<br>Closed Sunday</div><p>Sample layout. Name, address, hours and colours are placeholders.</p></footer>
+</div>
+<script>
+var services=[["General check-ups","Routine visits, blood pressure, vaccinations and health advice."],["Family care","One clinic for children, adults and older relatives."],["Lab tests","Common blood and urine tests with results explained in plain words."],["Follow-up visits","Short visits to review results and adjust your treatment."]];
+var steps=[["Send an enquiry","Fill in the short form below. It takes about a minute."],["We call you back","The clinic replies within one working day to confirm a time."],["Visit the clinic","Bring any previous reports. Arrive 10 minutes early."]];
+var $=function(i){return document.getElementById(i)};
+$("services-grid").innerHTML=services.map(function(s){return '<div class="cl-card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join("");
+$("steps").innerHTML=steps.map(function(s,i){return '<li><span class="cl-num">'+(i+1)+'</span><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></li>'}).join("");
+$("f-service").innerHTML=services.map(function(s){return '<option>'+s[0]+'</option>'}).join("")+'<option>Not sure</option>';
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+$("send").onclick=function(){var n=$("f-name").value.trim(),p=$("f-phone").value.trim(),e=$("f-email").value.trim();
+if(!n||(!p&&!e)){$("err").textContent="Please add your name and a phone number or email.";$("err").hidden=false;return}
+$("err").hidden=true;$("ok-h").textContent="Thank you, "+n.split(" ")[0]+".";
+$("ok-p").innerHTML="Your enquiry for <b>"+esc($("f-service").value)+"</b> ("+$("f-when").value.toLowerCase()+") is in. We will contact you within one working day.";
+$("form").hidden=true;$("ok").hidden=false};
+$("again").onclick=function(){$("ok").hidden=true;$("form").hidden=false;$("f-msg").value=""};
+</script></body></html>
